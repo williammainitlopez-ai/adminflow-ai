@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Colors come from the filing room: spruce cabinets, cool paper, and a manila
+   folder tab that is reserved for the demo mode marker. */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #f3f6f5;
+  --foreground: #14211e;
+  --card: #ffffff;
+  --card-foreground: #14211e;
+  --popover: #ffffff;
+  --popover-foreground: #14211e;
+  --primary: #1b6350;
+  --primary-foreground: #ffffff;
+  --secondary: #e4ebe8;
+  --secondary-foreground: #14211e;
+  --muted: #e9efec;
+  --muted-foreground: #52635e;
+  --accent: #dfe9e5;
+  --accent-foreground: #14211e;
+  --destructive: #b3302f;
+  --border: #d5dedb;
+  --input: #c3cfcb;
+  --ring: #1b6350;
+  --chart-1: #2a8a70;
+  --manila: #f1d489;
+  --manila-foreground: #40310a;
+  --sidebar: #17352f;
+  --sidebar-foreground: #c9dad4;
+  --sidebar-accent: #24493f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a4f45;
+  --sidebar-ring: #f1d489;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #15201d;
+  --foreground: #e6eeeb;
+  --card: #1c2a26;
+  --card-foreground: #e6eeeb;
+  --popover: #22322d;
+  --popover-foreground: #e6eeeb;
+  --primary: #7cc9b2;
+  --primary-foreground: #0e2620;
+  --secondary: #2a3b36;
+  --secondary-foreground: #e6eeeb;
+  --muted: #263631;
+  --muted-foreground: #a2b5ae;
+  --accent: #2c403a;
+  --accent-foreground: #e6eeeb;
+  --destructive: #f28b87;
+  --border: #30433d;
+  --input: #415750;
+  --ring: #7cc9b2;
+  --chart-1: #3fa488;
+  --manila: #d9b65f;
+  --manila-foreground: #2a2006;
+  --sidebar: #0f1916;
+  --sidebar-foreground: #b4c7c0;
+  --sidebar-accent: #22342e;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #263831;
+  --sidebar-ring: #d9b65f;
+}
+
+@theme inline {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-manila: var(--manila);
+  --color-manila-foreground: var(--manila-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
