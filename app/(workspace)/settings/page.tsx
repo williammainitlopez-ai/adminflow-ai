@@ -9,7 +9,8 @@ export const metadata: Metadata = { title: "Settings" };
 
 async function ServiceList() {
   // Read the settings when the page is opened, not when the app is built.
-  await connection();
+  // The static demo has no server, so there it is read once, at build time.
+  if (process.env.STATIC_DEMO !== "true") await connection();
   return (
     <ul className="divide-y border-y">
       {getServiceStatuses().map((service) => (

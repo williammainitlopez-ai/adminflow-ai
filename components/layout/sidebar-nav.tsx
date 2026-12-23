@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import logo from "@/public/logo.svg";
 import {
   isActivePath,
   mainNavigation,
@@ -36,7 +37,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-16 items-center gap-2.5 px-5">
-        <Image src="/logo.svg" alt="" width={30} height={30} unoptimized />
+        <Image src={logo} alt="" width={30} height={30} unoptimized />
         <span className="text-base font-semibold text-sidebar-accent-foreground">
           AdminFlow AI
         </span>
