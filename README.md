@@ -1,5 +1,7 @@
 # AdminFlow AI
 
+**Live demo:** <https://williammainitlopez-ai.github.io/adminflow-ai/> (made-up data)
+
 An assistant for administrative teams: email, calendar, tasks, departments, documents and
 reports in one place, with help from Claude.
 

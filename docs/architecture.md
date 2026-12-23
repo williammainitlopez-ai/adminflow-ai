@@ -29,6 +29,15 @@ Pages never import sample data directly, so moving to live data changes `lib/dat
 pages alone. `DEMO_MODE` picks the source. While it is on, the header always shows the demo mode
 marker. It is read when the app is built, so rebuild after changing it on a published copy.
 
+## The public demo
+
+`.github/workflows/demo-site.yml` publishes a files-only copy to GitHub Pages each time `main`
+changes. It sets `STATIC_DEMO=true`, always uses sample data, and is given no keys. GitHub Pages
+can't run a server, so sign-in, live data, `proxy.ts` and the response headers in `next.config.ts`
+don't work there. The full app will need a host that runs Node.js.
+
+Anyone can open the demo, so never add real data to `lib/demo/`.
+
 ## Keeping keys safe
 
 - Files that use secret keys start with `import "server-only"`. The build fails if browser code
